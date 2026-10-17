@@ -1,6 +1,6 @@
-# Afeez Akande · Data Portfolio
+# Afeez Akande · Data Scientist
 
-Source for **[freezyhub.github.io](https://freezyhub.github.io/)**, the home page that links my data projects.
+Source for **[freezyhub.github.io](https://freezyhub.github.io/)**, my portfolio site: profile, experience, credentials and links to my data projects.
 
 | Project | Tools | Live page |
 |---|---|---|
