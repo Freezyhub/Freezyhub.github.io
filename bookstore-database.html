@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: FreezyStore Database · Afeez Akande</title>
+<meta name="description" content="A MySQL bookstore database whose triggers keep stock correct, with stored procedures, views and 12 analysis queries you can run in the browser.">
+<meta name="theme-color" content="#12493D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="logo-mark">AA</span><span class="logo-name">Afeez Akande</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="nav-cta" href="contact.html">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero on-dark">
+    <div class="container narrow">
+      <a class="back-link" href="projects.html">← All projects</a>
+      <span class="eyebrow">Case study · Database design · SQL</span>
+      <h1>A database that refuses to sell a book it doesn't have</h1>
+      <p class="lede">A Lagos bookstore kept running out of popular titles and could not see what was selling. I designed a MySQL database that keeps stock correct on its own and answers the owner's business questions in SQL.</p>
+      <div class="btn-row">
+        <a class="btn btn-amber" href="https://freezyhub.github.io/Bookstore-database-using-Sql/">Try the live demo</a>
+        <a class="btn btn-outline-light" href="https://github.com/Freezyhub/Bookstore-database-using-Sql">View the SQL</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-wrap">
+    <div class="stats narrow">
+      <div class="stat"><span class="mono-label">My role</span><span class="fact">Database designer</span></div>
+      <div class="stat"><span class="mono-label">Data</span><span class="fact">2 years of sample trading</span></div>
+      <div class="stat"><span class="mono-label">Tools</span><span class="fact">MySQL 8 · SQL · Python</span></div>
+      <div class="stat"><span class="mono-label">Context</span><span class="fact">Consulting project</span></div>
+    </div>
+  </div>
+
+  <div class="container narrow" style="padding-bottom: 96px">
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">01</span><h2>The problem</h2></div>
+      <div class="cs-body">
+        <p>Stock, customers and sales were tracked by hand. Popular titles ran out without warning, and with several people selling at once a spreadsheet could not keep stock accurate.</p>
+        <p>The owner needed four answers: what is in stock, what to reorder and from whom, which titles and customers drive revenue, and how each member of staff is performing.</p>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">02</span><h2>The approach</h2></div>
+      <div class="cs-body">
+        <div class="cs-step"><span class="n">1</span><div><strong>Design a normalised schema.</strong> <span class="d">Nine tables with primary and foreign keys, unique and check constraints. Each order has a header and separate lines, and the price charged is kept per line.</span></div></div>
+        <div class="cs-step"><span class="n">2</span><div><strong>Let triggers guard the stock.</strong> <span class="d">Sales, returns and deliveries update stock automatically. A sale larger than the shelf is rejected before it is written.</span></div></div>
+        <div class="cs-step"><span class="n">3</span><div><strong>Wrap sales in transactions.</strong> <span class="d">Stored procedures record or cancel a sale as one unit, so a failure never leaves a half-written order.</span></div></div>
+        <div class="cs-step"><span class="n">4</span><div><strong>Answer the business questions.</strong> <span class="d">Six reporting views and twelve analysis queries use CTEs, LAG, RANK and NTILE. Everything was tested end to end on MySQL 8.4.</span></div></div>
+        <pre style="margin: 0; overflow-x: auto; background: var(--ink); color: #E3ECE6; border-radius: 12px; padding: 18px 20px; font: 14px/1.6 var(--font-mono)"><span style="color: var(--amber-light)">IF</span> v_stock &lt; NEW.quantity <span style="color: var(--amber-light)">THEN</span>
+    <span style="color: var(--amber-light)">SIGNAL SQLSTATE</span> '45000'
+        <span style="color: var(--amber-light)">SET MESSAGE_TEXT</span> = 'Insufficient stock for this sale';
+<span style="color: var(--amber-light)">END IF</span>;</pre>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">03</span><h2>What it shows</h2></div>
+      <div class="cs-body">
+        <div class="grid" style="gap: 16px">
+          <div class="stat-card"><span class="num">+23%</span><span>year-on-year revenue in the first half of 2024, flat in the second half</span></div>
+          <div class="stat-card"><span class="num">73%</span><span>of buying customers came back for another purchase</span></div>
+          <div class="stat-card"><span class="num warm">+55%</span><span>more orders on Saturdays than an average weekday</span></div>
+        </div>
+        <p>Literary fiction brings in 59% of revenue, and <em>Half of a Yellow Sun</em> and <em>Americanah</em> lead the titles. The reorder view flags what is running low, along with the last supplier and cost.</p>
+        <div class="highlight"><strong>Try it:</strong> the live demo runs the real database in your browser. Run any of the 14 questions, write your own SQL, or try selling a book that is out of stock and watch the trigger refuse it.</div>
+        <p style="font-size: 14px; color: var(--muted)">Customers, staff, prices and transactions are fictional sample data. Book titles and authors are real.</p>
+      </div>
+    </section>
+
+    <div style="padding-top: 88px">
+      <a class="next-project" href="uk-crime.html">
+        <div><span class="eyebrow light">Next project</span><br><span class="t">UK Street-Level Crime, 2010–2021</span></div>
+        <span style="font-weight: 600; font-size: 17px">View →</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Afeez Akande · Data Scientist · United Kingdom</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

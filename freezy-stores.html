@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Freezy Stores 2022 Review · Afeez Akande</title>
+<meta name="description" content="How a formula-driven Excel model explained why a seven-store restaurant group beat its sales target but missed on profit.">
+<meta name="theme-color" content="#12493D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="logo-mark">AA</span><span class="logo-name">Afeez Akande</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="nav-cta" href="contact.html">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero on-dark">
+    <div class="container narrow">
+      <a class="back-link" href="projects.html">← All projects</a>
+      <span class="eyebrow">Case study · Financial analysis · Excel</span>
+      <h1>Sales beat target. Profit didn't. Here's why.</h1>
+      <p class="lede">A seven-store restaurant group wanted to know which stores were meeting their 2022 budget and why profit lagged behind sales. I rebuilt its monthly management accounts into one formula-driven Excel model and wrote the board report.</p>
+      <div class="btn-row">
+        <a class="btn btn-amber" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/">Open the live dashboard</a>
+        <a class="btn btn-outline-light" href="https://github.com/Freezyhub/Multistore-data-analysis-with-excel">Workbook &amp; report</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-wrap">
+    <div class="stats narrow">
+      <div class="stat"><span class="mono-label">My role</span><span class="fact">Analyst and model builder</span></div>
+      <div class="stat"><span class="mono-label">Data</span><span class="fact">7 store P&amp;Ls, Jan–Aug 2022</span></div>
+      <div class="stat"><span class="mono-label">Tools</span><span class="fact">Excel · Python (pandas, openpyxl)</span></div>
+      <div class="stat"><span class="mono-label">Context</span><span class="fact">Consulting project</span></div>
+    </div>
+  </div>
+
+  <div class="container narrow" style="padding-bottom: 96px">
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">01</span><h2>The problem</h2></div>
+      <div class="cs-body">
+        <p>The board received a monthly pack built from 27 spreadsheet tabs, one P&amp;L per store laid out slightly differently on each. Sales looked healthy, but profit was well below budget, and nobody could say which costs were responsible.</p>
+        <p>The original workbook also had about 140 cells showing errors such as <code>#DIV/0!</code> and <code>#REF!</code>, plus links to files on someone else's computer.</p>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">02</span><h2>The approach</h2></div>
+      <div class="cs-body">
+        <div class="cs-step"><span class="n">1</span><div><strong>Extract the real numbers.</strong> <span class="d">A Python script found each store sheet's own layout and pulled monthly budget and actual figures for 11 P&amp;L lines into one tidy table.</span></div></div>
+        <div class="cs-step"><span class="n">2</span><div><strong>Reconcile against the board pack.</strong> <span class="d">This showed that 7 of 49 store-month turnover figures the board had seen were stale copies of March or July.</span></div></div>
+        <div class="cs-step"><span class="n">3</span><div><strong>Build one formula-driven model.</strong> <span class="d">A data table feeds every summary through <code>SUMIFS</code> and named ranges. The dashboard has a store dropdown, conditional formatting and charts.</span></div></div>
+        <div class="cs-step"><span class="n">4</span><div><strong>Verify and report.</strong> <span class="d">After a full recalculation in Excel the model has no error cells. A three-page board report turns the numbers into costed actions.</span></div></div>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">03</span><h2>What I found</h2></div>
+      <div class="cs-body">
+        <div class="grid" style="gap: 16px">
+          <div class="stat-card"><span class="num">103.5%</span><span>of the sales target achieved across the group</span></div>
+          <div class="stat-card"><span class="num warm">10.5%</span><span>profit margin, against 15.4% budgeted</span></div>
+          <div class="stat-card"><span class="num warm">₦31M</span><span>of profit lost to food cost at 45.4% of sales, against 40.8% budgeted</span></div>
+        </div>
+        <div class="panel">
+          <h3>Profit margin by store against budget</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">Store</th><th scope="col" class="num">% of sales target</th><th scope="col" class="num">Profit margin</th><th scope="col" class="num">Budget margin</th></tr></thead>
+              <tbody>
+                <tr><td>Store 7</td><td class="num">189.8%</td><td class="num">27.6%</td><td class="num">29.6%</td></tr>
+                <tr><td>Store 6</td><td class="num">123.7%</td><td class="num">21.3%</td><td class="num">21.5%</td></tr>
+                <tr><td>Store 4</td><td class="num">99.4%</td><td class="num">13.3%</td><td class="num">13.3%</td></tr>
+                <tr><td>Store 2</td><td class="num">106.9%</td><td class="num">7.6%</td><td class="num">16.9%</td></tr>
+                <tr><td>Store 3</td><td class="num">73.5%</td><td class="num">5.6%</td><td class="num">10.0%</td></tr>
+                <tr><td>Store 1</td><td class="num">88.7%</td><td class="num">2.1%</td><td class="num">8.9%</td></tr>
+                <tr><td>Store 5</td><td class="num">88.0%</td><td class="num" style="color: var(--red); font-weight: 600">−9.1%</td><td class="num">20.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Store 5 is losing money: food cost is 53% of its sales and fixed costs 35%. Store 1 sells the most but keeps only 2 kobo in every naira, because rent takes 30.5% of its sales.</p>
+        </div>
+        <p style="font-size: 16px; color: var(--muted)">Overheads were off budget too: bank charges ran 64% over and repairs 20% over, while 20% of the advertising budget went unspent.</p>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <div class="cs-label"><span class="n">04</span><h2>What I recommended</h2></div>
+      <div class="cs-body">
+        <div class="cs-step"><span class="n">1</span><div><strong>Bring food cost back to budget</strong> <span class="d">with portion specs, waste logs and a weekly check of actual against theoretical cost. Each point recovered is worth about ₦6.7M over eight months.</span></div></div>
+        <div class="cs-step"><span class="n">2</span><div><strong>Turn around Store 5</strong> <span class="d">with a 90-day break-even plan covering menu mix, supplier prices, lease and staffing.</span></div></div>
+        <div class="cs-step"><span class="n">3</span><div><strong>Cut bank charges and control repairs</strong> <span class="d">through lower-fee payment channels and maintenance contracts for kitchen equipment.</span></div></div>
+        <div class="cs-step"><span class="n">4</span><div><strong>Fix the board pack</strong> <span class="d">so every summary is built by formula from the store P&amp;Ls and figures cannot go stale.</span></div></div>
+        <p style="font-size: 14px; color: var(--muted)">Store names are anonymised and amounts are scaled by one constant to protect the business. Every percentage is real.</p>
+      </div>
+    </section>
+
+    <div style="padding-top: 88px">
+      <a class="next-project" href="bookstore-database.html">
+        <div><span class="eyebrow light">Next project</span><br><span class="t">FreezyStore Database</span></div>
+        <span style="font-weight: 600; font-size: 17px">View →</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Afeez Akande · Data Scientist · United Kingdom</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
