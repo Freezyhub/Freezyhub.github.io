@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezy Stores · Monthly P&amp;L</title>
+<meta name="description" content="Every store's monthly budget and actual P&amp;L. Approved visitors can enter and correct monthly figures and see the effect on the dashboard.">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/luxury.css">
+<link rel="canonical" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/records.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afeez Akande">
+<meta property="og:title" content="Freezy Stores · Monthly P&amp;L">
+<meta property="og:description" content="Every store's monthly budget and actual P&amp;L. Approved visitors can enter and correct monthly figures and see the effect on the dashboard.">
+<meta property="og:url" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/records.html">
+<meta property="og:image" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="loading-screen" aria-hidden="true"><div class="loader"><div class="bars"><i></i><i></i><i></i><i></i></div>Loading the monthly figures…</div></div>
+
+<main id="main" class="page">
+  <section class="page-hero on-dark">
+    <div class="container">
+      <span class="eyebrow">03 · Monthly P&amp;L</span>
+      <h1>Every store, every month, budget against actual</h1>
+      <p class="lede">Open any store-month to see its full P&amp;L. Approved visitors can enter a new month or correct a figure. Net turnover, gross profit and operating profit are calculated for you, and the dashboard and recommendations update straight away.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 28px">
+    <div class="container" style="display:flex;flex-direction:column;gap:18px">
+      <div id="access-panel"></div>
+
+      <div class="toolbar" style="margin:0">
+        <div class="tabset" role="tablist" aria-label="View">
+          <button type="button" role="tab" id="tab-months" aria-controls="panel-months" aria-selected="true">Store months</button>
+          <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false">My changes</button>
+        </div>
+        <button class="btn btn-primary" type="button" id="new-month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Enter a month's figures</button>
+      </div>
+
+      <div class="card" id="panel-months" role="tabpanel" aria-labelledby="tab-months">
+        <div class="toolbar" style="margin-top:0">
+          <div class="left">
+            <label class="sr-only" for="f-store">Store</label>
+            <select class="select" id="f-store" style="width:auto"></select>
+            <label class="sr-only" for="f-month">Month</label>
+            <select class="select" id="f-month" style="width:auto"></select>
+            <label class="sr-only" for="f-status">Status</label>
+            <select class="select" id="f-status" style="width:auto">
+              <option value="">Any result</option><option value="below">Below sales target</option><option value="loss">Loss-making months</option><option value="over-food">Food cost over budget</option>
+            </select>
+          </div>
+          <span class="small muted" id="count"></span>
+        </div>
+        <div class="table-wrap" style="max-height:640px"><table class="data" id="table"></table></div>
+      </div>
+
+      <div class="card" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <div class="card-head">
+          <div><h3>Changes made in this browser</h3><p>Your edits are saved on this device only. Other visitors still see the original figures.</p></div>
+          <button class="btn btn-danger btn-sm" type="button" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/></svg>Reset to original data</button>
+        </div>
+        <div class="log-list" id="log" style="max-height:520px"></div>
+      </div>
+
+      <div id="pager" style="margin-top:24px"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="data/multistore-sql.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/records.js"></script>
+</body>
+</html>

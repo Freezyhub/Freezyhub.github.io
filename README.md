@@ -5,7 +5,7 @@ Source for **[freezyhub.github.io](https://freezyhub.github.io/)**, my portfolio
 | Project | Tools | Case study | Live page |
 |---|---|---|---|
 | [UK Street-Level Crime, 2010–2021](https://github.com/Freezyhub/Uk-Crime-Data-Analysis-using-Pyspark) | PySpark, pandas, Matplotlib, pytest | [uk-crime.html](https://freezyhub.github.io/uk-crime.html) | [Dashboard](https://freezyhub.github.io/Uk-Crime-Data-Analysis-using-Pyspark/) |
-| [Freezy Stores 2022 Review](https://github.com/Freezyhub/Multistore-data-analysis-with-excel) | Excel modelling, SUMIFS, board reporting | [freezy-stores.html](https://freezyhub.github.io/freezy-stores.html) | [Dashboard](https://freezyhub.github.io/Multistore-data-analysis-with-excel/) |
+| [Freezy Stores 2022 Review](https://freezyhub.github.io/Multistore-data-analysis-with-excel/) | Excel modelling, SUMIFS, board reporting | [freezy-stores.html](https://freezyhub.github.io/freezy-stores.html) | [Dashboard](https://freezyhub.github.io/Multistore-data-analysis-with-excel/) |
 | [FreezyStore Database](https://github.com/Freezyhub/Bookstore-database-using-Sql) | MySQL, triggers, stored procedures | [bookstore-database.html](https://freezyhub.github.io/bookstore-database.html) | [Live demo](https://freezyhub.github.io/Bookstore-database-using-Sql/) |
 
 ## Pages

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezy Stores · Overview</title>
+<meta name="description" content="Freezy Stores 2022 review by Afeez Akande: a seven-store restaurant group's sales, profit and costs against budget, with a live dashboard, editable monthly P&amp;L, costed recommendations and data downloads.">
+<meta property="og:title" content="Freezy Stores 2022 review">
+<meta property="og:description" content="Sales beat target. Profit didn't. A board review that found why, and what to do about it.">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/luxury.css">
+</head>
+<body>
+<div class="loading-screen" aria-hidden="true"><div class="loader"><div class="bars"><i></i><i></i><i></i><i></i></div>Opening the store accounts…</div></div>
+
+<main id="main" class="page">
+  <section class="page-hero on-dark">
+    <div class="container">
+      <div class="ov-hero">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span class="eyebrow">Project · Financial analysis · Excel</span>
+          <h1>Seven restaurants beat their sales target. <em>Profit</em> still fell short.</h1>
+          <p class="lede">A restaurant group's board could see sales rising but not why profit lagged. I rebuilt eight months of store accounts into one formula-driven Excel model, found errors in the board's own reports, and traced the profit gap to a handful of costs, each with a costed fix.</p>
+          <div class="live-strip" aria-label="Live figures from the data">
+            <span class="live-chip"><b data-live="turnover">–</b><span>turnover, Jan–Aug</span></span>
+            <span class="live-chip"><b data-live="ach">–</b><span>of sales target</span></span>
+            <span class="live-chip"><b data-live="margin">–</b><span>profit margin (budget 15.4%)</span></span>
+            <span class="live-chip"><b data-live="stale">–</b><span>stale board figures found</span></span>
+          </div>
+          <div class="hero-row">
+            <a class="btn btn-amber" href="dashboard.html">Open the dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost-light" href="recommendations.html">See the recommendations</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="About the author">
+          <div class="profile-top">
+            <div class="headshot">
+              <div class="headshot-inner" id="headshot"><span class="initials">AA</span></div>
+              <button class="edit-photo" id="edit-photo" type="button" aria-label="Change profile photo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+              <input type="file" id="photo-input" accept="image/*" hidden>
+            </div>
+            <div class="profile-id">
+              <h2>Afeez Oluwaseun Akande</h2>
+              <div class="role">Data Scientist · United Kingdom</div>
+              <div class="degree"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>MRes in Artificial Intelligence · Distinction</div>
+            </div>
+          </div>
+          <div class="profile-certs">
+            <h3>Certifications</h3>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>CompTIA DataAI<span>2026</span></div>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>Microsoft Azure Data Fundamentals (DP-900)<span>2026</span></div>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>AWS Cloud Foundations<span>2025</span></div>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>Google Data Analytics Professional Certificate<span>2023</span></div>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Microsoft Azure DP-100<span>In progress</span></div>
+            <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></svg>BCS member · IEEE Education Society Chair</div>
+          </div>
+          <div class="profile-links">
+            <a class="btn btn-sm btn-primary" href="https://freezyhub.github.io/">Portfolio</a>
+            <a class="btn btn-sm btn-outline" href="https://github.com/Freezyhub">GitHub</a>
+            <a class="btn btn-sm btn-outline" href="mailto:afeez4real@gmail.com">Email me</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <nav class="section-nav" aria-label="On this page">
+    <div class="container">
+      <a href="#summary">Summary</a>
+      <a href="#problem">Problem solved</a>
+      <a href="#who">Who benefits</a>
+      <a href="#tools">Tools used</a>
+      <a href="#tour">How to explore</a>
+    </div>
+  </nav>
+
+  <section class="section" id="summary">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Project summary</span>
+        <h2>A board review rebuilt from the ground up</h2>
+        <p>The group ran seven stores, six grills and one pizzeria, each reporting a monthly budget-against-actual P&amp;L in its own spreadsheet layout. I extracted the real figures from 27 inconsistent sheets with Python, reconciled them against the board's summary pack, and rebuilt everything as one Excel model in which every number is a live formula. The board report turns the findings into costed actions.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi hover-lift" data-reveal><span class="label">Stores</span><span class="value">7</span><span class="hint">6 grills and 1 pizzeria</span></div>
+        <div class="kpi hover-lift" data-reveal><span class="label">Months</span><span class="value">8</span><span class="hint">January to August 2022</span></div>
+        <div class="kpi hover-lift" data-reveal><span class="label">P&amp;L figures</span><span class="value">616</span><span class="hint">budget and actual, 11 lines</span></div>
+        <div class="kpi hover-lift" data-reveal><span class="label">Source sheets</span><span class="value">27</span><span class="hint">each laid out differently</span></div>
+        <div class="kpi hover-lift" data-reveal><span class="label">Board errors found</span><span class="value">7</span><span class="hint">stale copies of earlier months</span></div>
+        <div class="kpi hover-lift" data-reveal><span class="label">Error cells now</span><span class="value">0</span><span class="hint">down from about 140</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="problem">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">The problem solved</span>
+        <h2>Sales were up, profit was down, and nobody could say why</h2>
+        <p>The board pack showed turnover beating target, but margins well below budget. The figures behind it were scattered, partly wrong, and too inconsistent to compare.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card problem-card hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9"/></svg></span>
+          <h3>Profit behind sales</h3>
+          <p>Turnover was 103.5% of target, yet the margin was 10.5% against 15.4% budgeted.</p>
+          <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Gap traced line by line, store by store</div>
+        </article>
+        <article class="card problem-card hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></span>
+          <h3>Board figures you couldn't trust</h3>
+          <p>7 of 49 monthly figures repeated an earlier month, and about 140 cells showed errors.</p>
+          <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Reconciled, corrected, formula-driven</div>
+        </article>
+        <article class="card problem-card hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/></svg></span>
+          <h3>Hidden cost overruns</h3>
+          <p>Food cost, bank charges and repairs were all over budget, buried in store sheets.</p>
+          <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Cost-control view with variance flags</div>
+        </article>
+        <article class="card problem-card hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>
+          <h3>No single view</h3>
+          <p>27 tabs with different layouts made stores impossible to compare side by side.</p>
+          <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>One tidy dataset and one dashboard</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Who benefits</span>
+        <h2>From the boardroom to the kitchen</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20c0-2.6-1-4.6-2.5-5.8"/></svg></span>
+          <h3>Board and directors</h3>
+          <ul><li>A board pack they can trust</li><li>Which stores to back, fix or review</li><li>Actions ranked by profit impact</li></ul>
+        </article>
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg></span>
+          <h3>Finance team</h3>
+          <ul><li>One model instead of 27 tabs</li><li>New months update everything</li><li>No more stale or broken cells</li></ul>
+        </article>
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <h3>Store managers</h3>
+          <ul><li>Their store against target, month by month</li><li>Where their costs run over</li><li>Clear targets for food cost</li></ul>
+        </article>
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h5l4 4v3h-9"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+          <h3>Operations and procurement</h3>
+          <ul><li>Food-cost and waste targets</li><li>Maintenance contracts to price</li><li>Supplier negotiations backed by data</li></ul>
+        </article>
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 9a3 3 0 0 1 0 6"/></svg></span>
+          <h3>Marketing</h3>
+          <ul><li>An unspent budget to redeploy</li><li>The weak months to target</li><li>Delivery-platform partnerships</li></ul>
+        </article>
+        <article class="card who hover-lift" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Auditors</h3>
+          <ul><li>Every figure traced to its source sheet</li><li>A reconciliation of the board pack</li><li>Formulas they can check</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="tools">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Tools used</span>
+        <h2>The stack behind it</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><div><h3>Excel modelling</h3><p>SUMIFS over named ranges, INDEX/MATCH, data validation, conditional formatting and native charts.</p></div></div>
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></span><div><h3>Excel dashboard</h3><p>A store selector that drives the monthly table and charts, all from one data table.</p></div></div>
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c3 0 5 2 5 5v2H7V7c0-3 2-5 5-5z"/><path d="M7 9H5a3 3 0 0 0 0 6h2M17 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 15v2c0 3 2 5 5 5s5-2 5-5v-2"/></svg></span><div><h3>Python (pandas, openpyxl)</h3><p>Extracted figures from 27 inconsistent sheets and reconciled them against the board pack.</p></div></div>
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3>Data reconciliation</h3><p>Every monthly board figure checked against the store's own P&amp;L.</p></div></div>
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><div><h3>Board reporting</h3><p>A three-page Word report with charts and costed recommendations.</p></div></div>
+        <div class="card tool hover-lift" data-reveal><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg></span><div><h3>SQL &amp; JavaScript</h3><p>This site runs the data in your browser, with a live dashboard, editing and a what-if simulator.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark on-dark" id="tour">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">How to explore</span>
+        <h2>Four more pages, each one live</h2>
+        <p>Every figure is calculated from the data as you browse.</p>
+      </div>
+      <div class="how-steps">
+        <a class="how-step" href="dashboard.html" data-reveal><span class="n">02 · Dashboard</span><h3>Track the stores</h3><p>Sales against target, profit, cost structure and cost control, with store and period filters.</p></a>
+        <a class="how-step" href="records.html" data-reveal><span class="n">03 · Monthly P&amp;L</span><h3>See and correct the figures</h3><p>Every store's month in detail. Request access to enter or correct figures and watch the dashboard react.</p></a>
+        <a class="how-step" href="recommendations.html" data-reveal><span class="n">04 · Recommendations</span><h3>Know what to do</h3><p>Seven costed actions, a what-if simulator and a 90-day plan.</p></a>
+        <a class="how-step" href="data.html" data-reveal><span class="n">05 · Dataset</span><h3>Take the data with you</h3><p>Browse every table and download Excel, CSV, JSON, the full model and the board report.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" id="pager"></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="data/multistore-sql.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/overview.js"></script>
+</body>
+</html>

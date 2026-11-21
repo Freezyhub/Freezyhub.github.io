@@ -1,5 +1,6 @@
 # Private files: never publish
 private/
 *.docx
+!Multistore-data-analysis-with-excel/files/*.docx
 *PRIVATE*
 *approval-key*.json

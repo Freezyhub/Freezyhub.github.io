@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezy Stores · Dashboard</title>
+<meta name="description" content="Live dashboard for seven restaurant stores: sales against target, profit margin, cost structure and cost control, January to August 2022.">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/luxury.css">
+<link rel="canonical" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afeez Akande">
+<meta property="og:title" content="Freezy Stores · Dashboard">
+<meta property="og:description" content="Live dashboard for seven restaurant stores: sales against target, profit margin, cost structure and cost control, January to August 2022.">
+<meta property="og:url" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/dashboard.html">
+<meta property="og:image" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="loading-screen" aria-hidden="true"><div class="loader"><div class="bars"><i></i><i></i><i></i><i></i></div>Loading the dashboard…</div></div>
+
+<main id="main" class="page">
+  <section class="page-hero on-dark">
+    <div class="container">
+      <span class="eyebrow">02 · Dashboard</span>
+      <h1>Where the stores stand against budget</h1>
+      <p class="lede">Every figure is calculated live from the store P&amp;Ls. Pick a period or a store, and click a tile, a bar or a store to see the detail behind it.</p>
+      <div class="hero-row" id="data-state"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 28px">
+    <div class="container" style="display:flex;flex-direction:column;gap:20px">
+      <div class="toolbar" style="margin:0">
+        <div class="left">
+          <div class="seg" role="group" aria-label="Period" id="period">
+            <button type="button" data-p="all" aria-pressed="true">All months</button>
+            <button type="button" data-p="Q1" aria-pressed="false">Q1</button>
+            <button type="button" data-p="Q2" aria-pressed="false">Q2</button>
+            <button type="button" data-p="Q3" aria-pressed="false">Q3</button>
+          </div>
+          <label class="sr-only" for="store">Store</label>
+          <select class="select" id="store" style="width:auto;min-width:180px"></select>
+        </div>
+        <span class="small muted" id="filter-label"></span>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid grid-2">
+        <div class="card span-2" data-reveal>
+          <div class="card-head"><div><h3>Gross turnover against target, by month</h3><p id="trend-note"></p></div>
+            <div class="legend"><span><i style="background:#B4BBBF"></i>Target</span><span><i style="background:#1F6A8C"></i>Actual</span></div></div>
+          <div class="chart-box tall"><canvas id="trend" role="img" aria-label="Monthly turnover against target"></canvas></div>
+        </div>
+
+        <div class="card" data-reveal>
+          <div class="card-head"><div><h3>Turnover as % of target</h3><p>Click a store to open it.</p></div></div>
+          <div class="chart-box"><canvas id="ach" role="img" aria-label="Percent of target by store"></canvas></div>
+        </div>
+
+        <div class="card" data-reveal>
+          <div class="card-head"><div><h3>Profit margin against budget</h3><p>Net operating profit as a share of net turnover.</p></div>
+            <div class="legend"><span><i style="background:#4FB3DE"></i>Actual</span><span><i style="background:#2F3437"></i>Budget</span></div></div>
+          <div class="chart-box"><canvas id="margin" role="img" aria-label="Actual and budget margin by store"></canvas></div>
+        </div>
+
+        <div class="card span-2" data-reveal>
+          <div class="card-head"><div><h3>Where each ₦ of net turnover goes</h3><p>Costs above 100% mean a loss.</p></div>
+            <div class="legend"><span><i style="background:#4FB3DE"></i>Food cost</span><span><i style="background:#2F3437"></i>Variable overheads</span><span><i style="background:#9AA3A9"></i>Fixed overheads</span><span><i style="background:#1F6A8C"></i>Operating profit</span></div></div>
+          <div class="chart-box tall"><canvas id="mix" role="img" aria-label="Cost structure by store"></canvas></div>
+        </div>
+
+        <div class="card span-2" data-reveal>
+          <div class="card-head"><div><h3>Cost control: actual against budget</h3><p id="cost-note"></p></div>
+            <div class="seg" role="group" aria-label="Cost line" id="cost-seg">
+              <button type="button" data-k="food" aria-pressed="true">Food cost</button>
+              <button type="button" data-k="bank" aria-pressed="false">Bank charges</button>
+              <button type="button" data-k="repairs" aria-pressed="false">Repairs</button>
+              <button type="button" data-k="advertising" aria-pressed="false">Advertising</button>
+            </div></div>
+          <div class="chart-box"><canvas id="cost" role="img" aria-label="Cost variance by store"></canvas></div>
+        </div>
+
+        <div class="card span-2" data-reveal>
+          <div class="card-head"><div><h3>Store league table</h3><p>Click a column to sort, or a row to open the store.</p></div></div>
+          <div class="table-wrap" style="max-height:none"><table class="data" id="league"></table></div>
+        </div>
+
+        <div class="card span-2" data-reveal>
+          <div class="card-head"><div><h3>Board pack check</h3><p>Monthly turnover in the original board summaries against each store's own P&amp;L.</p></div><span id="check-pill"></span></div>
+          <div class="table-wrap" style="max-height:none"><table class="data" id="checks"></table></div>
+        </div>
+      </div>
+
+      <div id="pager" style="margin-top:24px"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data/multistore-sql.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezy Stores · Recommendations</title>
+<meta name="description" content="Seven costed recommendations for the Freezy Stores board, based on the January to August 2022 analysis, with a what-if simulator and a 90-day plan.">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  /* page-specific: priority matrix, recommendation cards, simulator, timeline */
+  .matrix { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 6px; min-height: 380px; }
+  .quad { min-width: 0; border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .quad h4 { font: 600 14px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .quad.q1 { background: var(--good-bg); } .quad.q2 { background: var(--mint-soft); } .quad.q3 { background: var(--tint); } .quad.q4 { background: var(--sand); }
+  .chipbtn { font: 600 14px var(--font-body); padding: 7px 12px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; max-width: 100%; text-align: left; white-space: normal; transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+  .chipbtn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .chipbtn b { font-family: var(--font-mono); color: var(--amber-text); }
+  .axis-y, .axis-x { font: 500 14px var(--font-mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .rec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; }
+  @media (max-width: 900px) { .rec { grid-template-columns: minmax(0, 1fr); } }
+  .rec-head { display: flex; gap: 14px; align-items: flex-start; }
+  .rec-head > div { min-width: 0; }
+  .rec .pill { white-space: normal; }
+  .rec-num { flex: 0 0 46px; height: 46px; border-radius: 4px; background: var(--green); color: #FAF8F3; display: grid; place-items: center; font: 600 20px var(--font-display); }
+  .rec h3 { font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .impact { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 4px; background: var(--sand); }
+  .impact b { font: 600 30px var(--font-display); color: var(--amber-text); }
+  .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .evidence { background: var(--tint); border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .evidence p { font-size: 14px; color: var(--muted); }
+  .sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .sim { grid-template-columns: minmax(0, 1fr); } }
+  .slider { display: flex; flex-direction: column; gap: 6px; }
+  .slider .top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+  .slider output { font: 700 15px var(--font-mono); color: var(--green); }
+  .slider input[type=range] { width: 100%; accent-color: var(--green); }
+  .slider .help { font-size: 14px; color: var(--muted); }
+  .sim-out { display: flex; flex-direction: column; gap: 14px; }
+  .gauge { height: 14px; border-radius: 4px; background: var(--tint); overflow: hidden; position: relative; }
+  .gauge i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, var(--green-mid), var(--amber)); transition: width 0.6s var(--ease); }
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+  .phase { border-radius: 4px; padding: 22px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 12px; }
+  .phase .when { font: 700 14px var(--font-mono); color: var(--amber-light); }
+  .phase ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: #E6E9EA; font-size: 15px; }
+  .phase ul b { color: #FAF8F3; }
+</style>
+<link rel="stylesheet" href="assets/css/luxury.css">
+<link rel="canonical" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/recommendations.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afeez Akande">
+<meta property="og:title" content="Freezy Stores · Recommendations">
+<meta property="og:description" content="Seven costed recommendations for the Freezy Stores board, based on the January to August 2022 analysis, with a what-if simulator and a 90-day plan.">
+<meta property="og:url" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/recommendations.html">
+<meta property="og:image" content="https://freezyhub.github.io/Multistore-data-analysis-with-excel/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="loading-screen" aria-hidden="true"><div class="loader"><div class="bars"><i></i><i></i><i></i><i></i></div>Working out the recommendations…</div></div>
+
+<main id="main" class="page">
+  <section class="page-hero on-dark">
+    <div class="container">
+      <span class="eyebrow">04 · Recommendations</span>
+      <h1 id="rec-title">Seven actions to close the profit gap</h1>
+      <p class="lede" id="rec-lede">Based on the January to August analysis. Every figure on this page is calculated from the data, so it updates if the monthly P&amp;L changes.</p>
+      <div class="live-strip" id="headline"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 36px">
+    <div class="container" style="display:flex;flex-direction:column;gap:28px">
+      <div class="grid grid-2" style="align-items:stretch">
+        <div class="card pad-lg" data-reveal>
+          <div class="card-head" style="margin-bottom:10px"><div><h3>What the analysis found</h3><p>The three facts behind every recommendation.</p></div></div>
+          <ol class="steps" id="findings" style="gap:12px;font-size:16px"></ol>
+        </div>
+        <div class="card pad-lg" data-reveal>
+          <div class="card-head" style="margin-bottom:10px"><div><h3>Priority matrix</h3><p>Value to profit against effort. Click an action to read it.</p></div></div>
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch">
+            <span class="axis-y" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Value to profit →</span>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+              <div class="matrix" id="matrix">
+                <div class="quad q2"><h4>Big projects</h4></div>
+                <div class="quad q1"><h4>Do first</h4></div>
+                <div class="quad q3"><h4>Later</h4></div>
+                <div class="quad q4"><h4>Quick wins</h4></div>
+              </div>
+              <span class="axis-x" style="text-align:center">← More effort · Less effort →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin:20px 0 0" data-reveal>
+        <span class="eyebrow">The recommendations</span>
+        <h2>What the board should do, and what each action is worth</h2>
+        <p>Values are estimates over the same eight months, so they show the scale of each opportunity rather than a forecast.</p>
+      </div>
+      <div id="recs" style="display:flex;flex-direction:column;gap:22px"></div>
+    </div>
+  </section>
+
+  <section class="section band" id="simulator">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What if?</span>
+        <h2>Test the plan before committing to it</h2>
+        <p>Move the sliders to see how much of the profit gap each action could close.</p>
+      </div>
+      <div class="card pad-lg sim" data-reveal>
+        <div style="display:flex;flex-direction:column;gap:18px" id="sliders"></div>
+        <div class="sim-out">
+          <div class="kpis" id="sim-kpis"></div>
+          <div><div class="small" style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Share of the profit gap closed</span><strong id="gap-pct">0%</strong></div><div class="gauge"><i id="gap-bar" style="width:0%"></i></div></div>
+          <div class="chart-box short"><canvas id="sim-chart" role="img" aria-label="Current, projected and budget operating profit"></canvas></div>
+          <p class="small muted">Estimates are added together. When the Store 5 turnaround is on, Store 5 is left out of the other cost savings so nothing is counted twice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark on-dark">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">The first 90 days</span>
+        <h2>A plan the board can sign off</h2>
+      </div>
+      <div class="timeline">
+        <div class="phase" data-reveal><span class="when">Days 1 – 30 · Quick wins</span><h3>Stop the leaks</h3>
+          <ul><li><b>Finance:</b> switch the board pack to the formula-driven model so figures can't go stale.</li><li><b>Finance:</b> move suppliers and customers to lower-fee payment channels; batch transfers.</li><li><b>Marketing:</b> plan the unspent advertising budget for the next weak months.</li></ul></div>
+        <div class="phase" data-reveal><span class="when">Days 31 – 60 · Controls</span><h3>Bring food cost back to budget</h3>
+          <ul><li><b>Operations:</b> portion specs, daily waste logs and a weekly theoretical-vs-actual food-cost check.</li><li><b>Procurement:</b> renegotiate top ingredient prices using the store data.</li><li><b>Operations:</b> price maintenance contracts for key kitchen equipment.</li></ul></div>
+        <div class="phase" data-reveal><span class="when">Days 61 – 90 · Structural</span><h3>Fix the weakest stores</h3>
+          <ul><li><b>Board:</b> review Store 5's 90-day break-even plan and decide its future.</li><li><b>Directors:</b> open lease talks for Store 1's occupancy costs.</li><li><b>Everyone:</b> track the KPIs below every month on the dashboard.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:flex;flex-direction:column;gap:24px">
+      <div class="card pad-lg" data-reveal>
+        <div class="card-head"><div><h3>KPIs to track every month</h3><p>Current position against the target each action aims for.</p></div><a class="btn btn-sm btn-outline" href="files/Freezy_Stores_2022_Board_Report.docx">Board report (Word)</a></div>
+        <div class="table-wrap" style="max-height:none"><table class="data" id="kpi-table"></table></div>
+      </div>
+      <div id="pager"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data/multistore-sql.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/recommendations.js"></script>
+</body>
+</html>
