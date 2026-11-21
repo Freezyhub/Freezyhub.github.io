@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case study: FreezyStore Database · Afeez Akande</title>
 <meta name="description" content="A MySQL bookstore database whose triggers keep stock correct, with stored procedures, views and 12 analysis queries you can run in the browser.">
-<meta name="theme-color" content="#12493D">
+<meta name="theme-color" content="#87CEEB">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
         <div class="cs-step"><span class="n">2</span><div><strong>Let triggers guard the stock.</strong> <span class="d">Sales, returns and deliveries update stock automatically. A sale larger than the shelf is rejected before it is written.</span></div></div>
         <div class="cs-step"><span class="n">3</span><div><strong>Wrap sales in transactions.</strong> <span class="d">Stored procedures record or cancel a sale as one unit, so a failure never leaves a half-written order.</span></div></div>
         <div class="cs-step"><span class="n">4</span><div><strong>Answer the business questions.</strong> <span class="d">Six reporting views and twelve analysis queries use CTEs, LAG, RANK and NTILE. Everything was tested end to end on MySQL 8.4.</span></div></div>
-        <pre style="margin: 0; overflow-x: auto; background: var(--ink); color: #E3ECE6; border-radius: 12px; padding: 18px 20px; font: 14px/1.6 var(--font-mono)"><span style="color: var(--amber-light)">IF</span> v_stock &lt; NEW.quantity <span style="color: var(--amber-light)">THEN</span>
+        <pre style="margin: 0; overflow-x: auto; background: var(--ink); color: #F1EFE8; border-radius: 12px; padding: 18px 20px; font: 14px/1.6 var(--font-mono)"><span style="color: var(--amber-light)">IF</span> v_stock &lt; NEW.quantity <span style="color: var(--amber-light)">THEN</span>
     <span style="color: var(--amber-light)">SIGNAL SQLSTATE</span> '45000'
         <span style="color: var(--amber-light)">SET MESSAGE_TEXT</span> = 'Insufficient stock for this sale';
 <span style="color: var(--amber-light)">END IF</span>;</pre>
