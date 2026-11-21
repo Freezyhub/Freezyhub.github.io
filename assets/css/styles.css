@@ -342,3 +342,9 @@ body[data-page="insights"] { --sky: #66BDE3; }
 body[data-page="contact"] { --sky: #A6DBF1; }
 body[data-page="data"] { --sky: #A6DBF1; }
 body[data-page="lab"] { --sky: #7FCAE6; }
+
+/* clickable projects */
+.project-title { color: inherit; text-decoration: none; }
+.project-title:hover { color: var(--green); text-decoration: underline; }
+[data-open] { cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+[data-open]:hover { transform: translateY(-3px); box-shadow: var(--shadow); }

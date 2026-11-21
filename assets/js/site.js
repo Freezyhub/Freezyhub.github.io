@@ -2,6 +2,21 @@
 (function () {
   "use strict";
 
+  // Published links point to GitHub Pages. When previewing the portfolio
+  // folder on this computer, open the local copy of each project instead.
+  var repos = "Bookstore-database-using-Sql|Multistore-data-analysis-with-excel|Uk-Crime-Data-Analysis-using-Pyspark";
+  var published = new RegExp("^https://freezyhub\\.github\\.io/(" + repos + ")/?$");
+  var localLink = function (href) {
+    var m = href.match(published);
+    return m && /\/Freezyhub\.github\.io\//.test(location.pathname) ? "../" + m[1] + "/docs/index.html" : href;
+  };
+  document.querySelectorAll("a[href^='https://freezyhub.github.io/']").forEach(function (a) { a.setAttribute("href", localLink(a.getAttribute("href"))); });
+
+  // Clicking a project's picture opens that project
+  document.querySelectorAll("[data-open]").forEach(function (art) {
+    art.addEventListener("click", function () { location.href = localLink(art.getAttribute("data-open")); });
+  });
+
   // Mobile menu
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
