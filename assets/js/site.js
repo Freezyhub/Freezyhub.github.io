@@ -66,7 +66,7 @@
       btn.insertAdjacentHTML("beforeend", '<span class="logo-photo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>');
       btn.addEventListener("click", function () { input.click(); });
     }
-    var frame = document.querySelector(".portrait-frame[data-headshot]");
+    var frame = document.querySelector(".portrait-frame[data-headshot], .headshot-inner[data-headshot]");
     if (frame) {
       frame.classList.add("can-edit"); frame.tabIndex = 0;
       frame.setAttribute("role", "button");

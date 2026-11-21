@@ -1,0 +1,5 @@
+# Private files: never publish
+private/
+*.docx
+*PRIVATE*
+*approval-key*.json
