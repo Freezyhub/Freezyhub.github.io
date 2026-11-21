@@ -9,15 +9,16 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/luxury.css">
 </head>
 <body data-page="about">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html"><span class="logo-mark">AA</span><span class="logo-name">Afeez Akande</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark" data-headshot><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="logo-name">Afeez Akande</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
     </button>
@@ -34,15 +35,15 @@
   <section class="hero on-dark">
     <div class="container hero-split">
       <div class="portrait">
-        <!-- To add your photo: save it as assets/img/headshot.jpg (portrait, about 800 x 1000 px). -->
-        <div class="portrait-frame">
+        <!-- Click the photo to change it, or save a file as assets/img/headshot.jpg (about 800 x 1000 px). -->
+        <div class="portrait-frame" data-headshot>
           <span class="portrait-initials" aria-hidden="true">AA</span>
           <img src="assets/img/headshot.jpg" alt="Afeez Akande" onerror="this.remove()">
         </div>
       </div>
       <div class="about-copy">
         <span class="eyebrow">About me</span>
-        <h1 style="font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em">I learned data science where mistakes are not an option.</h1>
+        <h1 style="font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: 0">I learned data science where mistakes are not an option.</h1>
         <p>I'm Afeez, a UK-based Data Scientist. I spent seven years running forensic DNA analysis, where every result could end up in a court report or a family's answer. That taught me to check the data before trusting the model, and to explain findings so non-specialists can act on them.</p>
         <p>Today I combine that discipline with a Distinction MRes in Artificial Intelligence: forecasting, machine learning, NLP and big-data pipelines that hold up in the real world.</p>
         <div class="btn-row">

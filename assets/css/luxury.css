@@ -1,0 +1,98 @@
+/* Luxury type system and finishing.
+   H1 48-64px, H2 32-48px, H3 24-32px, body 16-18px, small 14px, buttons 14-16px on desktop. */
+:root {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --h1: clamp(34px, 1.375rem + 3.2vw, 64px);
+  --h2: clamp(28px, 1.25rem + 2vw, 48px);
+  --h3: clamp(24px, 1.3rem + 0.45vw, 30px);
+  --radius: 4px;
+  --shadow-sm: 0 1px 2px rgba(47, 52, 55, 0.04);
+  --shadow: 0 18px 44px -18px rgba(47, 52, 55, 0.22);
+  --shadow-lg: 0 40px 90px -30px rgba(47, 52, 55, 0.42);
+}
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.75; font-weight: 400; }
+
+/* headings */
+h1, .hero h1, .page-hero h1, .ov-hero h1 { font-family: var(--font-display) !important; font-size: var(--h1) !important; font-weight: 500 !important; line-height: 1.12 !important; letter-spacing: -0.005em !important; }
+h2, .section-title { font-family: var(--font-display) !important; font-size: var(--h2) !important; font-weight: 500 !important; line-height: 1.18 !important; letter-spacing: 0 !important; }
+h3 { font-family: var(--font-serif) !important; font-size: var(--h3) !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0.002em !important; }
+h4 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
+h1 em, .accent { font-style: italic !important; font-weight: 500; }
+
+/* body and small text */
+main p:not(.small):not(.help):not(.lede), .section p:not(.small):not(.help):not(.lede) { font-size: 16px; line-height: 1.75; }
+.lede, .page-hero .lede, .about-copy p, .cta p { font-family: var(--font-serif) !important; font-size: clamp(21px, 1.15rem + 0.4vw, 25px) !important; font-weight: 500; line-height: 1.42 !important; }
+.small, .help, small { font-size: 14px !important; line-height: 1.6; }
+table.data, table.data td { font-size: 14px; }
+table.data th, table.data th button { font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+
+/* refined labels */
+.eyebrow, .mono-label { font-family: var(--font-body) !important; font-size: 14px !important; font-weight: 500; letter-spacing: 0.18em !important; text-transform: uppercase; line-height: 1.5; }
+.eyebrow { display: inline-flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ""; flex: 0 0 32px; height: 1px; background: currentColor; opacity: 0.7; }
+
+/* elegant lining figures, so numbers align */
+.kpi .value, .stat .num, .result .num, .stat-card .num, .big-stat, .live-chip b, .stage .rows, .rec-row .num, .cs-step .n {
+  font-family: var(--font-display) !important; font-weight: 500 !important; letter-spacing: 0 !important; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+h1, h2, h3, h4 { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* brand */
+.logo-name, .brand-text strong { font-family: var(--font-display) !important; font-size: 20px !important; font-weight: 500 !important; letter-spacing: 0.01em; }
+.brand-text span { font-size: 14px !important; }
+.nav a, .tab, .portfolio-link, .access-chip, .section-nav a { font-family: var(--font-body); font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0.04em; }
+
+/* buttons */
+.btn, .pager-nav .btn { font-family: var(--font-body) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0.09em; text-transform: uppercase; border-radius: 2px !important; min-height: 48px; padding-left: 26px; padding-right: 26px; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease; }
+.btn-sm { min-height: 42px; padding-left: 18px; padding-right: 18px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -14px rgba(47, 52, 55, 0.55); }
+
+/* surfaces: square corners, hairlines, soft depth */
+.card, .card-link, .kpi, .project, .stage, .step-card, .form-card, .contact-card, .next-project, .cta, .casefile, .export-btn, .table-card, .code-card, .modal, .toast, .locked-note, .how-step, .stat-card, .result, .highlight, .input, .select, .textarea, .field input, .field textarea, .project-art, .card-art, .portrait-frame, .sql-editor, .qbtn, .tabset, .tabset button, .seg, .seg button, .pager-nav a, .icon-btn, .icon, .logo-photo-btn + a { border-radius: var(--radius) !important; }
+.card, .kpi, .stage, .card-link, .export-btn, .table-card, .form-card { border-color: rgba(47, 52, 55, 0.11); box-shadow: var(--shadow-sm); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.35s ease; }
+.card-link:hover, .kpi:hover, .stage:hover, .export-btn:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(31, 106, 140, 0.45); }
+.card { padding: clamp(24px, 2.6vw, 34px); }
+.card.pad-lg { padding: clamp(26px, 3.4vw, 46px); }
+.kpi { padding: 24px 26px; gap: 8px; }
+
+/* more breathing room */
+.section { padding-top: clamp(64px, 8vw, 124px); padding-bottom: clamp(64px, 8vw, 124px); }
+.section-head { margin-bottom: clamp(36px, 4vw, 60px); gap: 18px; }
+.page-hero .container { padding-top: clamp(52px, 6vw, 92px); padding-bottom: clamp(52px, 6vw, 92px); }
+.app-header, .site-header { box-shadow: none; border-bottom: 1px solid rgba(47, 52, 55, 0.14); }
+
+/* code stays in a monospace face */
+code, pre, kbd, .mono, .sql-editor, .code-card, .code-tabs button, .art-code, .project-art.code, .terminal-line, .casefile-head, .test-row { font-family: var(--font-code) !important; }
+code { font-size: max(14px, 0.9em); }
+pre, pre code, .code-tabs button, .sql-editor { font-size: 14px !important; }
+#recon .test-row, #stage-detail .test-row { font-family: var(--font-body) !important; }
+
+@media (max-width: 560px) {
+  .eyebrow { letter-spacing: 0.13em !important; gap: 10px; }
+  .eyebrow::before { flex-basis: 20px; }
+  .btn { padding-left: 20px; padding-right: 20px; letter-spacing: 0.06em; }
+  h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
+}
+
+/* finishing details */
+.logo-name, .brand-text strong { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.eyebrow:has(.live-dot)::before { display: none; }
+.toolbar, .toolbar .left, .pager, .pager .btn-row, .btn-row { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.tabset { max-width: 100%; flex-wrap: wrap; }
+.pager-nav, .pager-nav a { min-width: 0; }
+
+@media (max-width: 560px) {
+  .tabset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+  .tabset button { padding: 9px 6px; font-size: 14px; }
+  .toolbar .left, .search { width: 100%; }
+  .search .input { width: 100% !important; }
+  .pager { justify-content: center; }
+  .pager .btn-row { justify-content: center; }
+  .pager-nav a { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  .pager-nav .arrow { flex-basis: 40px; width: 40px; height: 40px; }
+  .pager-nav strong { overflow-wrap: anywhere; }
+}
