@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · Afeez Akande</title>
-<meta name="description" content="Data projects by Afeez Akande: a 65M-row PySpark crime analysis, an Excel board model for a restaurant group, and a MySQL bookstore database.">
+<meta name="description" content="Data projects by Afeez Akande: a 65M-row PySpark crime analysis, an Excel board model for a restaurant group, a MySQL bookstore database, and an explainable kinship classifier benchmarked against the forensic likelihood ratio.">
 <meta name="theme-color" content="#87CEEB">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Afeez Akande">
 <meta property="og:title" content="Projects · Afeez Akande">
-<meta property="og:description" content="Data projects by Afeez Akande: a 65M-row PySpark crime analysis, an Excel board model for a restaurant group, and a MySQL bookstore database.">
+<meta property="og:description" content="Data projects by Afeez Akande: a 65M-row PySpark crime analysis, an Excel board model for a restaurant group, a MySQL bookstore database, and an explainable kinship classifier benchmarked against the forensic likelihood ratio.">
 <meta property="og:url" content="https://freezyhub.github.io/projects.html">
 <meta property="og:image" content="https://freezyhub.github.io/assets/img/headshot.jpg">
 <meta name="twitter:card" content="summary">
@@ -109,6 +109,24 @@
           <span><span style="color: var(--amber-light)">CALL</span> sp_record_sale(3, 2, 12, 1, 'Card', @id);</span>
           <span style="color: #F28B7D">ERROR 1644: Insufficient stock for this sale</span>
           <span style="color: #B3BCC1">-- the trigger refused it; nothing was written</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <span class="mono-label">04 · Machine learning · Forensic genetics</span>
+          <h2><a class="project-title" href="https://github.com/Freezyhub/str-kinship-classifier">STR Kinship Classification</a></h2>
+          <p>A forensic laboratory infers how two people are related from 24 STR loci, and a court needs the reasoning, not just the label. Eight model families compared on one shared feature set, every prediction checked against the likelihood ratio courts already use, and SHAP to show which loci drove each call. Porting the per-locus formulas out of the research notebook turned up two errors in them, both corrected and recorded.</p>
+          <div class="result"><span class="num">98.75%</span><span class="what">best test accuracy, reached by XGBoost, LightGBM and TabNet alike, on simulated profiles</span></div>
+          <div class="tags"><span>XGBoost</span><span>SHAP</span><span>SciBERT</span><span>Streamlit</span><span>pytest</span></div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://github.com/Freezyhub/str-kinship-classifier">Code →</a>
+          </div>
+        </div>
+        <div data-open="https://github.com/Freezyhub/str-kinship-classifier" class="project-art code" aria-hidden="true">
+          <span><span style="color: var(--amber-light)">Combined paternity index</span>  1.05 × 10<sup>10</sup></span>
+          <span>Probability of relationship  99.99999999%</span>
+          <span style="color: #B3BCC1">-- 23 of 24 loci, no exclusions; simulated data, not for casework</span>
         </div>
       </article>
     </div>
