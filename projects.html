@@ -12,6 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/luxury.css">
+<style>
+/* The framed project card sizes itself from its own content; the height here
+   only sets what is shown before the script runs and if it never does. */
+.card-frame { display: block; width: 100%; height: 760px; border: 0; }
+</style>
 <link rel="canonical" href="https://freezyhub.github.io/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Afeez Akande">
@@ -112,23 +117,18 @@
         </div>
       </article>
 
-      <article class="project">
-        <div class="project-text">
-          <span class="mono-label">04 · Machine learning · Forensic genetics</span>
-          <h2><a class="project-title" href="https://github.com/Freezyhub/str-kinship-classifier">STR Kinship Classification</a></h2>
-          <p>A forensic laboratory infers how two people are related from 24 STR loci, and a court needs the reasoning, not just the label. Eight model families compared on one shared feature set, every prediction checked against the likelihood ratio courts already use, and SHAP to show which loci drove each call. Porting the per-locus formulas out of the research notebook turned up two errors in them, both corrected and recorded.</p>
-          <div class="result"><span class="num">98.75%</span><span class="what">best test accuracy, reached by XGBoost, LightGBM and TabNet alike, on simulated profiles</span></div>
-          <div class="tags"><span>XGBoost</span><span>SHAP</span><span>SciBERT</span><span>Streamlit</span><span>pytest</span></div>
-          <div class="btn-row">
-            <a class="btn btn-green" href="https://github.com/Freezyhub/str-kinship-classifier">Code →</a>
-          </div>
-        </div>
-        <div data-open="https://github.com/Freezyhub/str-kinship-classifier" class="project-art code" aria-hidden="true">
-          <span><span style="color: var(--amber-light)">Combined paternity index</span>  1.05 × 10<sup>10</sup></span>
-          <span>Probability of relationship  99.99999999%</span>
-          <span style="color: #B3BCC1">-- 23 of 24 loci, no exclusions; simulated data, not for casework</span>
-        </div>
-      </article>
+      <!-- The project card from the str-kinship-classifier repository, shown
+           exactly as that repository publishes it: str-kinship-card.html is a
+           byte-for-byte copy of its docs/card/index.html.
+
+           It is framed rather than inlined because both stylesheets claim the
+           same class name. The card's own rules are .pcard .card, but this
+           site sets .card { padding: 24px } and a border-radius !important,
+           and that !important would win. A separate document keeps each
+           stylesheet to itself. Same origin, so the script below can read the
+           card's height and size the frame to it rather than guess. -->
+      <iframe class="card-frame" src="str-kinship-card.html" scrolling="no"
+              title="STR kinship classification: project card"></iframe>
     </div>
   </section>
 
@@ -160,5 +160,31 @@
   </div>
 </footer>
 <script src="assets/js/site.js"></script>
+<script>
+// Size the card's frame to the card. An iframe cannot do this for itself, and
+// a fixed height either clips the card or leaves a gap under it, because the
+// card restacks at narrow widths. Same origin, so its height is readable.
+(function () {
+  var frame = document.querySelector('.card-frame');
+  if (!frame) return;
+  function fit() {
+    var doc = frame.contentDocument;
+    if (!doc) return;                              // not loaded yet
+    var card = doc.querySelector('.pcard');
+    if (!card) return;
+    // Measure the card, not the document. The card's page sets
+    // body { min-height: 100vh }, and inside a frame 100vh IS the frame's
+    // height, so scrollHeight can never fall below the height we set and the
+    // frame would only ever grow. The card's own height depends on width
+    // alone, so it is the stable thing to measure.
+    var body = doc.defaultView.getComputedStyle(doc.body);
+    var padding = parseFloat(body.paddingTop) + parseFloat(body.paddingBottom);
+    frame.style.height = Math.ceil(card.getBoundingClientRect().height + padding) + 'px';
+  }
+  frame.addEventListener('load', fit);
+  addEventListener('resize', fit);
+  if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit();
+})();
+</script>
 </body>
 </html>
