@@ -68,11 +68,16 @@
   <section class="section">
     <div class="container">
 
+      <article class="project flagship-project">
+        <div class="project-text"><span class="mono-label">01 · Flagship · Applied AI</span><h2><a class="project-title" href="str-kinship/">STR Kinship Classification</a></h2><p>Eight architectures compared in the original research; the reproducibility notebook evaluates six model families using simulated STR pairs, family-grouped validation and a classical likelihood-ratio benchmark. The committed XGBoost demo is distinct from the full research experiment; no casework data or legal validation.</p><div class="tags"><span>Python</span><span>XGBoost</span><span>Streamlit</span><span>pytest</span><span>GitHub Actions</span></div><div class="btn-row"><a class="btn btn-green" href="str-kinship/">Open the project →</a><a class="btn btn-outline" href="https://github.com/Freezyhub/str-kinship-classifier/blob/main/docs/CASE_STUDY.md">Case study</a><a class="btn btn-outline" href="str-kinship/research/results/">Research results</a><a class="btn" href="https://github.com/Freezyhub/str-kinship-classifier">Code →</a></div></div>
+        <div class="project-art code" aria-hidden="true"><span>24 loci · 5 relationship classes</span><span>Shared evaluation protocol</span><span>Likelihood-ratio benchmark</span><span class="ok">✓ Tested with GitHub Actions</span></div>
+      </article>
+
       <article class="project">
         <div class="project-text">
-          <span class="mono-label">01 · Big data · PySpark</span>
+          <span class="mono-label">02 · Big data · PySpark</span>
           <h2><a class="project-title" href="https://freezyhub.github.io/Uk-Crime-Data-Analysis-using-Pyspark/">UK Street-Level Crime, 2010–2021</a></h2>
-          <p>Which crimes take up police time, and does the mix differ by force? A unit-tested PySpark pipeline over every police.uk record, which also exposed a misleading "crime is falling" conclusion caused by partial years.</p>
+          <p>Which crimes take up police time, and does the mix differ by force? A unit-tested PySpark pipeline over 65,078,250 street-level records in the extract, which also exposed a misleading "crime is falling" conclusion caused by partial years.</p>
           <div class="result"><span class="num">65M</span><span class="what">records processed, with trends measured on complete years only</span></div>
           <div class="tags"><span>PySpark</span><span>pandas</span><span>Matplotlib</span><span>pytest</span></div>
           <div class="btn-row">
@@ -91,10 +96,10 @@
 
       <article class="project">
         <div class="project-text">
-          <span class="mono-label">02 · Financial analysis · Excel</span>
+          <span class="mono-label">03 · Financial analysis · Excel</span>
           <h2><a class="project-title" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/">Freezy Stores 2022 Review</a></h2>
           <p>A seven-store restaurant group was beating its sales target but missing on profit. I rebuilt its management accounts as a formula-driven Excel model, found stale figures in the board's own reports, and costed each fix.</p>
-          <div class="result warm"><span class="num">₦31M</span><span class="what">of profit traced to food cost running 4.6 points over budget</span></div>
+          <div class="result warm"><span class="num">₦31M</span><span class="what">in scaled profit figures traced to food cost running 4.6 points over budget</span></div>
           <div class="tags"><span>Excel</span><span>SUMIFS</span><span>INDEX/MATCH</span><span>Board reporting</span></div>
           <div class="btn-row">
             <a class="btn btn-green" href="https://freezyhub.github.io/Multistore-data-analysis-with-excel/">Open the project →</a>
@@ -110,7 +115,7 @@
 
       <article class="project">
         <div class="project-text">
-          <span class="mono-label">03 · Database design · SQL</span>
+          <span class="mono-label">04 · Database design · SQL</span>
           <h2><a class="project-title" href="https://freezyhub.github.io/Bookstore-database-using-Sql/">FreezyStore Database</a></h2>
           <p>A Lagos bookstore kept running out of popular titles. I designed a MySQL database whose triggers keep stock correct and refuse sales the shelf cannot fill, with views and queries for the owner's questions.</p>
           <div class="result"><span class="num">12</span><span class="what">business questions answered in SQL, runnable live in the browser</span></div>
@@ -128,6 +133,7 @@
         </div>
       </article>
 
+      <details class="white-card"><summary>Detailed STR kinship project card</summary>
       <!-- The project card from the str-kinship-classifier repository, shown
            exactly as that repository publishes it: str-kinship-card.html is a
            byte-for-byte copy of its docs/card/index.html.
@@ -154,6 +160,7 @@
         <a class="btn btn-green" href="str-kinship/">Open the project &rarr;</a>
         <a class="btn" href="https://github.com/Freezyhub/str-kinship-classifier">Code &rarr;</a>
       </div>
+      </details>
     </div>
   </section>
 
@@ -165,13 +172,13 @@
           <span class="mono-label">Business intelligence · Power BI</span>
           <h3>Retail Sales &amp; Returns Analytics</h3>
           <p>A governed star-schema model built from four messy source files with Power Query, DAX time-intelligence measures, row-level security and drill-through reports.</p>
-          <a class="note" href="contact.html">Walkthrough available on request →</a>
+          <a class="note" href="contact.html">Request the workbook or walkthrough →</a>
         </div>
         <div class="mini">
           <span class="mono-label">Machine learning · Research</span>
           <h3>Aviation risk prediction</h3>
           <p>Two papers using machine learning to predict flight delays and analyse aircraft accidents for strategic risk management.</p>
-          <a class="note" href="contact.html">Papers available on request →</a>
+          <a class="note" href="research.html">Read published research →</a>
         </div>
       </div>
     </div>
@@ -207,6 +214,8 @@
     frame.style.height = Math.ceil(card.getBoundingClientRect().height + padding) + 'px';
   }
   frame.addEventListener('load', fit);
+  var details = frame.closest('details');
+  if (details) details.addEventListener('toggle', function () { if (details.open) requestAnimationFrame(fit); });
   addEventListener('resize', fit);
   if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit();
 })();

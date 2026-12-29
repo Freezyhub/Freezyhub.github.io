@@ -278,3 +278,7 @@ body[data-page="research"] { --sky: #7FCAE6; }
 .cred .item a { color: var(--sky); }
 .cred-link { font-weight: 500; }
 @media (max-width: 720px) { .paper { grid-template-columns: minmax(0, 1fr); } }
+
+/* Four flagship cards: two balanced columns on desktop and one on narrow screens. */
+.featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .featured-projects { grid-template-columns: minmax(0, 1fr); } }

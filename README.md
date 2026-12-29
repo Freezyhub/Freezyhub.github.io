@@ -4,6 +4,7 @@ Source for **[freezyhub.github.io](https://freezyhub.github.io/)**, my portfolio
 
 | Project | Tools | Case study | Live page |
 |---|---|---|---|
+| [STR Kinship Classification](https://github.com/Freezyhub/str-kinship-classifier) | Python, Streamlit, XGBoost, pytest | [Case study](https://github.com/Freezyhub/str-kinship-classifier/blob/main/docs/CASE_STUDY.md) | [Demo](https://freezyhub.github.io/str-kinship/) |
 | [UK Street-Level Crime, 2010–2021](https://github.com/Freezyhub/Uk-Crime-Data-Analysis-using-Pyspark) | PySpark, pandas, Matplotlib, pytest | [uk-crime.html](https://freezyhub.github.io/uk-crime.html) | [Dashboard](https://freezyhub.github.io/Uk-Crime-Data-Analysis-using-Pyspark/) |
 | [Freezy Stores 2022 Review](https://freezyhub.github.io/Multistore-data-analysis-with-excel/) | Excel modelling, SUMIFS, board reporting | [freezy-stores.html](https://freezyhub.github.io/freezy-stores.html) | [Dashboard](https://freezyhub.github.io/Multistore-data-analysis-with-excel/) |
 | [FreezyStore Database](https://github.com/Freezyhub/Bookstore-database-using-Sql) | MySQL, triggers, stored procedures | [bookstore-database.html](https://freezyhub.github.io/bookstore-database.html) | [Live demo](https://freezyhub.github.io/Bookstore-database-using-Sql/) |
@@ -32,9 +33,9 @@ Plain HTML and CSS with no build step. Open any `.html` file in a browser to pre
 
 Save a portrait photo (about 800 × 1000 px, JPG) as `assets/img/headshot.jpg`. The About page shows it automatically; until then it shows your initials.
 
-### Add LinkedIn
+### Recruiter CV and credentials
 
-In `contact.html`, find the commented-out LinkedIn block, remove the `<!--` and `-->` around it, and put your profile link in.
+The public PDF at `assets/cv/Afeez_Akande_Public_CV.pdf` excludes a home address and personal phone number. The full encrypted Word CV retains its separate approval flow. The contact page links to LinkedIn, and the homepage, About page and CV link to the verified AWS AI Practitioner badge.
 
 ### Receive form messages directly (optional)
 
